@@ -1,0 +1,264 @@
+body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 86px;
+    background-color: rgb(17, 18, 28);
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    width: 100%;
+    border-bottom: 5px solid rgb(23, 140, 230);
+
+    z-index: 1000;
+  }
+  .brand-icon {
+    color: #5a3ff1;
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+    width: 43px;
+    
+    /* height: 56px; */
+  }
+
+  /* .theme-container{
+    background-image: linear-gradient(to top, rgb(255, 255, 255) 10%, rgba(255, 255, 255, 0)) ,url(../img/wallpaper.jpg); 
+    background-position: center; 
+    background-size:cover;
+  } */
+  .layout-container {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 86px;
+    left: 0;
+    height: calc(100vh);
+    width: 220px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    transition: width 0.3s;
+    overflow-y: auto;
+    box-shadow: 6px 0 15px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    transition: width 0.3s, background-color 0.3s;
+  }
+  .sidebar.collapsed {
+    width: 50px;
+    
+  }
+
+  .sidebar .sub-text{
+    margin-bottom: 30px;
+      
+      
+
+  }
+
+  .sidebar .sub-text:hover{
+    margin-bottom: 30px;
+      background-color: white;
+      color: black;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+  }
+
+
+  .content {
+    margin-top: 96px;
+    margin-left: 270px;
+    padding: 1rem;
+    transition: margin-left 0.3s;
+    width: 100%;
+  }
+
+  
+  .sidebar.collapsed ~ .content {
+    margin-left: 60px;
+  }
+  .collapse .nav-link {
+    margin-bottom: 10px;
+  }
+  .nb-dropdown-menu {
+    background-color: white;
+    color: black;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+  }
+
+
+
+  .sidebar.collapsed:hover {
+    background-color: rgb(50, 50, 50);
+    color: white;
+  }
+
+  .sidebar:not(.collapsed):hover {
+    background-color: rgb(50, 50, 50);
+    color: white;
+  }
+  /* .sidebar:not(.collapsed) {
+    background-color: rgb(0, 121, 235);
+    color: white;
+  } */
+  .header {
+    font-size: 24px;
+    font-weight: bold;
+    color: #102b7c;
+    margin-bottom: 1rem;
+  }
+
+  .warning-box {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .success-box {
+    background-color: #a3ebb9;
+    border-left: 5px solid #0e792e;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .highlight {
+    font-weight: bold;
+    color: red;
+  }
+
+  .section-title {
+    font-weight: bold;
+    color: #2a51ff;
+    margin-top: 1.5rem;
+  }
+
+  .note {
+    font-style: italic;
+  }
+
+
+
+  /* ////////// */
+  
+  .event {
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+  }
+
+  .event-orange { background-color: orange; }
+  .event-pink { background-color: deeppink; }
+  .event-purple { background-color: purple; }
+  .event-green { background-color: green; }
+  .event-grey { background-color: grey; }
+
+
+  /* .sidebar {
+    height: 100vh*100%;
+    background-color: white;
+    transition: width 0.3s, background-color 0.3s;
+    width: 320px;
+    color: black;
+    box-shadow: 6px 0 15px rgba(0, 0, 0, 0.25);
+  } */
+
+  .sidebar .nav-link {
+    color: inherit;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .sidebar.collapsed .nav-link:hover {
+    background-color: white;
+    color: black;
+    border-radius: 8px;
+  }
+  /* .sidebar:not(.collapsed) .nav-link {
+    color: white;
+    border-radius: 8px;
+  } */
+  .sidebar:not(.collapsed) .nav-link:hover {
+    background-color: white;
+    color: black;
+    border-radius: 8px;
+  }
+  .sidebar .nav-link i {
+    width: 30px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .sidebar .nav-text {
+    display: inline-block;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  .sidebar.collapsed .nav-text {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .schedule {
+    min-width: 10px; /* hoặc bao nhiêu tùy bảng */
+  }
+
+
+
+      @media (max-width: 768px) {
+        .sidebar {
+  position: relative;
+  width: 100%;
+  height: auto;
+  box-shadow: none;
+}
+
+.sidebar.collapsed {
+  width: 100%;
+}
+
+.content {
+  margin-left: 0 !important;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main-header {
+  position: relative;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+  }
+
+/* Custom CSS for zoom-in dropdown animation */
+/* Custom CSS for zoom-in dropdown animation */
+.nb-animated-dropdown {
+display: none;
+opacity: 0;
+transform: scale(0.8); /* Start with a smaller scale */
+transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dropdown-menu.show.nb-animated-dropdown {
+display: block;
+opacity: 1;
+transform: scale(1); /* Zoom to full size */
+}
+

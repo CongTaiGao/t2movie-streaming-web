@@ -1,0 +1,95 @@
+.star-rating {
+    direction: rtl;
+    display: inline-block;
+    font-size: 2em;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #ccc;
+    cursor: pointer;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: gold;
+}
+
+.avatar-rate-container{
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+
+    background-color: #333;
+    /* display: flex; */
+    /* float: left; */
+    /* align-items: center; */
+    /* justify-content: center; */
+    transition: background 0.3s;
+    z-index: 2;
+
+
+}
+
+.avatar-rate-container img{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+@media (max-width: 1280px){
+    .avatar-rate-container{
+        width: 60px;
+        height: 60px;
+    }
+
+    .avatar-rate-container img{
+        width: 60px;
+        height: 60px;
+    }
+
+}
+
+@media (max-width: 576px){
+    .avatar-rate-container{
+        width: 55px;
+        height: 55px;
+    }
+
+    .avatar-rate-container img{
+        width: 55px;
+        height: 55px;
+    }
+
+}
+
+.underline-comment {
+    width: 100%;
+    /* padding: 8px 0; */
+    font-size: 16px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+
+    outline: none;
+}
+
+.underline-com {
+    display: block;
+    width: 0%;            /* ban đầu ẩn */
+    height: 2px;
+    
+    background-color: rgb(47, 117, 209);
+    transition: width 0.3s ease-in-out;
+}
+
+.underline-comment:focus + .underline-com {
+    width: 100%;
+}

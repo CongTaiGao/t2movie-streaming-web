@@ -1,0 +1,18 @@
+php_value upload_max_filesize 2048M
+php_value post_max_size 2048M
+php_value memory_limit 2048M
+
+
+RewriteEngine On
+#RewriteBase /web2/
+
+# Nếu file hoặc thư mục không tồn tại thì rewrite
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Biến /watch thành index.php?page=watch
+RewriteRule ^([a-zA-Z0-9_-]+)$ index.php?page=$1 [QSA,L]
+RewriteRule ^watch/([0-9]+)$ index.php?page=watch&id_watch=$1 [QSA,L]
+RewriteRule ^content/([0-9]+)$ index.php?page=content&idcontent=$1 [QSA,L]
+RewriteRule ^category/([0-9]+)$ index.php?page=category&type=$1 [QSA,L]
+RewriteRule ^news/([0-9]+)$ index.php?page=news&id_new=$1 [QSA,L]

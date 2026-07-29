@@ -1,0 +1,109 @@
+.container-banner {
+    --bs-gutter-x: 2.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * 0.1);
+    padding-left: calc(var(--bs-gutter-x) * 0.1);
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 1920px;
+}
+  
+
+.carousel-item {
+    
+    position: relative;
+    /* width: 100vw; */
+    height: 650px;
+    overflow: hidden;
+    /* transition: opacity 1s ease-in-out;  */
+    /* Hiệu ứng fading */
+}
+
+.carousel-item video {
+    width: 100vw;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-item.active {
+    opacity: 1; /* Khi slide đang hiển thị */
+}
+
+/* Overlay gradient từ trái sang phải (đen sang trong suốt) */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    z-index: 1; /* Đặt lớp phủ lên trên video */
+}
+
+
+.banner-container {
+    position: absolute;
+    bottom: 10%;
+    top: 10%;
+    /* top: 5%; */
+    left: 20%; 
+    color: white;
+
+    /* --bs-gutter-x: 2.5rem;
+    --bs-gutter-y: 0; */
+    /* width: 100%; */
+    /* margin: 0 auto; */
+
+    /* padding: 20px; */
+    border-radius: 8px;
+    /* min-width: 200px; */
+    /* width: 100px; */
+    /* max-width: 400px; */
+    animation: fadeInLeft 1s ease-in-out; /* Hiệu ứng fading từ trái sang phải */
+    z-index: 2; /* Đặt trên overlay */
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px); /* Bắt đầu từ bên trái */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0); /* Đến vị trí ban đầu */
+    }
+}
+
+.poster {
+    width: 150px;
+    height: 220px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.title{
+    margin: 5px 0;
+    font-size: 30px; 
+}
+
+
+.description {
+    margin: 5px 0;
+    font-size: 15px;
+    max-width: 400px;
+    
+}
+
+@media (max-width: 993px){
+    .description {
+        display: none
+    }
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 50px;
+}
+
+
